@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Google Books Search</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📖 Google Books Search</h1>
+    <div class="controls">
+      <input type="text" id="query" placeholder="Search books..." />
+      <button onclick="searchBooks()">🔍 Search</button>
+      <button onclick="voiceSearch()">🎤</button>
+      <select id="sort" onchange="searchBooks()">
+        <option value="">Sort By</option>
+        <option value="relevance">Relevance</option>
+        <option value="newest">Newest</option>
+      </select>
+      <select id="filter" onchange="searchBooks()">
+        <option value="">All</option>
+        <option value="free-ebooks">Free</option>
+        <option value="paid-ebooks">Paid</option>
+      </select>
+      <select id="lang" onchange="searchBooks()">
+        <option value="">Any Language</option>
+        <option value="en">English</option>
+        <option value="fr">French</option>
+        <option value="hi">Hindi</option>
+      </select>
+      <button onclick="toggleDark()">🌙</button>
+      <button onclick="showFavorites()">⭐ Favorites</button>
+    </div>
+    <div id="books" class="results"></div>
+  </div>
+
+  <div id="favModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeFavorites()">×</span>
+      <h2>⭐ Your Favorite Books</h2>
+      <input type="text" id="favSearch" placeholder="Search favorites..." />
+      <div id="favList" class="results"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
